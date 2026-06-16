@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<title>More Photos | Qingrui Jiao</title>
+<link rel="stylesheet" href="./style.css?v=1005" />
+</head>
+
+<body>
+
+<header class="header coming-header">
+  <nav>
+    <a href="index.html">Home</a>
+  </nav>
+</header>
+
+<main class="coming-page">
+
+  <section class="coming-screen">
+    <div class="coming-image-box">
+      <img id="comingSlideshow" src="img/stuttering-night-01.jpg" alt="Coming soon">
+      <p>COMING<br>SOON...</p>
+    </div>
+  </section>
+
+</main>
+
+<script>
+const comingImages = [
+  "img/stuttering-night-01.jpg",
+  "img/stuttering-night-02.jpg",
+  "img/stuttering-night-03.jpg",
+  "img/stuttering-night-04.jpg"
+];
+
+let comingCurrent = 0;
+const comingSlideshow = document.getElementById("comingSlideshow");
+
+if (comingSlideshow) {
+  setInterval(() => {
+    comingSlideshow.style.opacity = 0;
+
+    setTimeout(() => {
+      comingCurrent++;
+
+      if (comingCurrent >= comingImages.length) {
+        comingCurrent = 0;
+      }
+
+      comingSlideshow.src = comingImages[comingCurrent];
+      comingSlideshow.style.opacity = 1;
+    }, 700);
+  }, 3500);
+}
+</script>
+
+</body>
+</html>

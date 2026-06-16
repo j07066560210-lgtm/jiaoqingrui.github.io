@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Stuttering | Qingrui Jiao</title>
+<link rel="stylesheet" href="./style.css?v=1003" />
+</head>
+<body>
+<header class="header detail-header">
+  <nav>
+    <a href="index.html">Home</a>
+  </nav>
+</header>
+<main class="stuttering-page">
+  <!-- Title -->
+  <section class="stuttering-screen stuttering-title-screen">
+    <h1>Stuttering</h1>
+  </section>
+  <!-- Intro text -->
+  <section class="stuttering-screen text-screen">
+    <p>
+      I have lived with a stutter since childhood. Whenever I feel fear or anxiety,
+      it is as if an invisible wall appears deep within my throat, stopping my words
+      before they can emerge.
+    </p>
+  </section>
+  <!-- First photos -->
+  <section class="stuttering-screen photo-screen">
+    <img src="img/stuttering-detail-01.jpg" alt="">
+  </section>
+  <section class="stuttering-screen photo-screen">
+    <img src="img/stuttering-detail-02.jpg" alt="">
+  </section>
+  <section class="stuttering-screen photo-screen">
+    <img src="img/stuttering-detail-03.jpg" alt="">
+  </section>
+  <!-- Composite black block -->
+  <section class="stuttering-composite">
+<p class="composite-text composite-text-01">Words stop in my throat.</p>
+<p class="composite-text composite-text-02">Silence lasts longer than words.</p>
+<p class="composite-text composite-text-03">I want to speak, but I cannot.</p>
+<p class="composite-text composite-text-04">An invisible wall blocks my voice.</p>
+<p class="composite-text composite-text-05">My words stop, but my feelings keep flowing.</p>
+<span class="composite-dot composite-dot-01"></span>
+<span class="composite-dot composite-dot-02"></span>
+<span class="composite-dot composite-dot-03"></span>
+<span class="composite-dot composite-dot-04"></span>
+<span class="composite-dot composite-dot-05"></span>
+<div class="composite-gallery">
+  <img src="img/stuttering-night-01.jpg" alt="">
+  <img src="img/stuttering-night-02.jpg" alt="">
+  <img src="img/stuttering-night-03.jpg" alt="">
+  <img src="img/stuttering-night-04.jpg" alt="">
+</div>
+  </section>
+  <!-- Middle black images -->
+  <section class="stuttering-screen photo-screen">
+    <img src="img/stuttering-collage.jpg" alt="">
+  </section>
+  <section class="stuttering-screen photo-screen">
+    <img src="img/stuttering-page-02.jpg" alt="">
+  </section>
+  <section class="stuttering-screen photo-screen">
+    <img src="img/stuttering-page-04.jpg" alt="">
+  </section>
+  <!-- White section begins -->
+  <section class="stuttering-screen text-screen light-screen">
+    <p>
+      Through this experience, I became interested in emotions
+      that cannot be put into words and feelings that remain unspoken.
+    </p>
+  </section>
+  <section class="stuttering-screen photo-screen light-screen">
+    <img src="img/stuttering-detail-04.jpg" alt="">
+  </section>
+  <section class="stuttering-screen photo-screen light-screen">
+    <img src="img/stuttering-detail-05.jpg" alt="">
+  </section>
+  <section class="stuttering-screen photo-screen light-screen">
+    <img src="img/stuttering-detail-06.jpg" alt="">
+  </section>
+  <!-- Ending -->
+  <section class="stuttering-screen text-screen light-screen ending-screen">
+    <p>
+      私は幼い頃から吃音を抱えています。恐怖や緊張を感じた瞬間、
+      まるで喉の奥に見えない壁が現れたかのように、言葉が止まってしまいます。
+      この経験を通して私は、「言葉にならない感情」や「伝えられない思い」に関心を持つようになりました。
+    </p>
+<footer class="stuttering-footer">
+  © 2026 Qingrui Jiao
+</footer>
+  </section>
+</main>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  /* =======================
+     Stuttering reveal animation
+  ======================= */
+  const stutteringRevealItems = document.querySelectorAll(
+    ".stuttering-screen, .stuttering-composite"
+  );
+  const stutteringObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+        }
+      });
+    },
+    {
+      threshold: 0.18
+    }
+  );
+  stutteringRevealItems.forEach((item) => {
+    stutteringObserver.observe(item);
+  });
+  /* =======================
+     Header color change
+     black bg = white Home
+     white bg = black Home
+  ======================= */
+  const detailHeader = document.querySelector(".detail-header");
+  function updateDetailHeaderColor() {
+    if (!detailHeader) return;
+    const checkPoint = window.scrollY + 70;
+    const sections = document.querySelectorAll(
+      ".stuttering-screen, .stuttering-composite"
+    );
+    let currentSection = null;
+    sections.forEach((section) => {
+      const top = section.offsetTop;
+      const bottom = top + section.offsetHeight;
+      if (checkPoint >= top && checkPoint < bottom) {
+        currentSection = section;
+      }
+    });
+    if (!currentSection) return;
+    const isLightSection = currentSection.classList.contains("light-screen");
+    if (isLightSection) {
+      detailHeader.classList.add("header-on-light");
+      detailHeader.classList.remove("header-on-dark");
+    } else {
+      detailHeader.classList.add("header-on-dark");
+      detailHeader.classList.remove("header-on-light");
+    }
+  }
+  window.addEventListener("scroll", updateDetailHeaderColor);
+  window.addEventListener("resize", updateDetailHeaderColor);
+  window.addEventListener("load", updateDetailHeaderColor);
+  updateDetailHeaderColor();
+});
+</script>
+</body>
+</html>
